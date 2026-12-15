@@ -1,0 +1,19 @@
+baseURL = 'https://www.klepschmatics.com/'
+defaultContentLanguage = 'en'
+title = 'Maximilian Klepsch'
+disableKinds = ['taxonomy', 'term']
+
+[outputs]
+  home = ['HTML']
+  section = ['HTML', 'RSS']
+
+[markup.highlight]
+  style = 'github-dark'
+
+[languages.en]
+  languageName = 'English'
+  weight = 1
+
+[languages.de]
+  languageName = 'Deutsch'
+  weight = 2

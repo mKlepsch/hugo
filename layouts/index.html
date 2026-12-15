@@ -1,0 +1,102 @@
+{{ define "main" }}
+{{ $content := index .Site.Data .Language.Lang }}
+<section class="hero">
+  <div class="wrap">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="intro">
+      <p class="role"><span></span>{{ i18n "role" }}</p>
+      <h1>Maximilian<br>Klepsch<span>.</span></h1>
+      <p class="lead">{{ i18n "lead" }}</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">{{ i18n "explore" }} {{ partial "icon.html" "arrow-down" }}</a>
+        <a class="button" href="https://www.linkedin.com/in/maximilian-klepsch/">LinkedIn {{ partial "icon.html" "arrow-up-right" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap section about" id="about">
+  {{ with (resources.Get "images/portrait.jpg").Resize "1050x q85" }}
+    <img class="portrait" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Maximilian Klepsch">
+  {{ end }}
+  <div>
+    <h2>{{ i18n "aboutHeading" }}</h2>
+    <p>{{ i18n "bioResearch" }}</p>
+    <p>{{ i18n "bioCustomers" }}</p>
+    <p>{{ i18n "bioSystems" }}</p>
+  </div>
+</section>
+<section class="wrap section" id="skills">
+  <h2>{{ i18n "skills" }}</h2>
+  <div class="skills">
+    {{ range $content.skills }}
+      <article>
+        {{ partial "icon.html" .icon }}
+        <h3>{{ .name }}</h3>
+        <p>{{ .summary }}</p>
+        <div class="tags">{{ range .tags }}<span>{{ . }}</span>{{ end }}</div>
+      </article>
+    {{ end }}
+  </div>
+</section>
+<section class="wrap section" id="experience">
+  <h2>{{ i18n "journey" }}</h2>
+  <div class="timeline">
+    {{ range $content.journey }}
+      <details>
+        <summary>
+          <span class="date">{{ .date }}</span>
+          <span class="position">{{ .role }}<span>{{ .organization }}</span></span>
+          {{ partial "icon.html" "caret-down" }}
+        </summary>
+        <div class="description">
+          <p>{{ .location }}</p>
+          {{ range .description }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </details>
+    {{ end }}
+  </div>
+</section>
+<section class="wrap section" id="projects">
+  <h2>{{ i18n "projectsHeading" }}</h2>
+  <div class="projects">
+    {{ range $content.projects }}
+      <a href="{{ .link }}">
+        <div class="project-top">
+          {{ partial "icon.html" .icon }}
+          {{ partial "icon.html" "arrow-up-right" }}
+        </div>
+        <span class="label">{{ .category }}</span>
+        <h3>{{ .name }}</h3>
+        <p>{{ .summary }}</p>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ with .Site.GetPage "/blog" }}
+  {{ with first 3 .RegularPages.ByDate.Reverse }}
+    <section class="wrap section" id="blog">
+      <div class="blog-heading">
+        <h2>{{ i18n "latestPosts" }}</h2>
+        <a class="blog-link" href="{{ ($.Site.GetPage "/blog").RelPermalink }}">{{ i18n "allPosts" }} {{ partial "icon.html" "arrow-right" }}</a>
+      </div>
+      {{ partial "post-list.html" . }}
+    </section>
+  {{ end }}
+{{ end }}
+<section class="wrap section" id="publications">
+  <h2>{{ i18n "publications" }}</h2>
+  <div class="publications" lang="en">
+    {{ range .Site.Data.publications }}
+      <a href="{{ .link }}">
+        <span class="label">{{ .journal }}</span>
+        <span>{{ .title }}</span>
+        {{ partial "icon.html" "arrow-up-right" }}
+      </a>
+    {{ end }}
+  </div>
+</section>
+<section class="wrap section contact">
+  <h2>{{ i18n "contact" }}</h2>
+  <a class="button primary" href="https://www.linkedin.com/in/maximilian-klepsch/">{{ i18n "linkedin" }} {{ partial "icon.html" "arrow-up-right" }}</a>
+</section>
+{{ end }}

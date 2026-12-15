@@ -1,0 +1,84 @@
+[
+  {
+    "icon": "code",
+    "name": "Backend & Schnittstellen",
+    "summary": "Ich entwickle Dienste, die Aufträge steuern und externe Anwendungen über Schnittstellen einbinden. Mit Python erprobe ich die Verarbeitungslogik in Prototypen.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "TypeScript",
+      "APIs",
+      "Git"
+    ]
+  },
+  {
+    "icon": "database",
+    "name": "Datenintegration & Datenräume",
+    "summary": "Ich führe Daten aus unterschiedlichen Quellen in ETL-Pipelines zusammen. Für den kontrollierten Datenaustausch zwischen Organisationen arbeite ich mit Datenräumen.",
+    "tags": [
+      "ETL",
+      "Apache Kafka",
+      "PostgreSQL",
+      "MongoDB",
+      "Dataspace Protocol",
+      "Eclipse Dataspace Connector"
+    ]
+  },
+  {
+    "icon": "hard-drives",
+    "name": "Infrastruktur & Betrieb",
+    "summary": "Ich integriere Anwendungen in Kubernetes und betreue die Systeme dahinter. Dazu gehören Netzwerke, virtuelle Maschinen und Rechencluster für parallele Analysen.",
+    "tags": [
+      "Kubernetes",
+      "Docker",
+      "Linux",
+      "AWS",
+      "HPC",
+      "Bash",
+      "Netzwerke",
+      "Virtualisierung"
+    ]
+  },
+  {
+    "icon": "graph",
+    "name": "Datenanalyse & maschinelles Lernen",
+    "summary": "Ich bereite Daten für statistische Analysen auf, untersuche Zeitreihen und trainiere Modelle für Regression und Klassifikation. In Dashboards mache ich die Ergebnisse nachvollziehbar.",
+    "tags": [
+      "Python",
+      "R",
+      "SQL",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow"
+    ]
+  },
+  {
+    "icon": "dna",
+    "name": "Bioinformatik",
+    "summary": "Ich habe DNA- und RNA-Sequenzdaten ausgewertet, wiederkehrende Analysen automatisiert und Laborteams bei der Interpretation von Genomdaten unterstützt.",
+    "tags": [
+      "Humangenomik",
+      "Optical Genome Mapping",
+      "NGS",
+      "Mikrobiologie",
+      "RNA-Biologie",
+      "Perl"
+    ]
+  },
+  {
+    "icon": "users-three",
+    "name": "Technische Koordination",
+    "summary": "Ich kläre mit Kunden und Entwicklungsteams, wie Schnittstellen funktionieren sollen und wer welche Aufgaben übernimmt. Ich schätze Aufwände ab und vermittle technisches Wissen auf Deutsch und Englisch.",
+    "tags": [
+      "Teilprojektleitung",
+      "Ressourcenplanung",
+      "Scrum",
+      "Kanban",
+      "Dokumentation",
+      "Schulungen"
+    ]
+  }
+]

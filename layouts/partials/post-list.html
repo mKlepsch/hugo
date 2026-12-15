@@ -1,0 +1,19 @@
+<div class="post-list">
+  {{ range . }}
+    <article>
+      <a href="{{ .RelPermalink }}">
+        {{ partial "post-meta.html" . }}
+        <div>
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Description | default .Summary | plainify }}</p>
+          {{ with .Params.tags }}
+            <div class="tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+          {{ end }}
+        </div>
+        {{ partial "icon.html" "arrow-right" }}
+      </a>
+    </article>
+  {{ else }}
+    <p>{{ i18n "emptyBlog" }}</p>
+  {{ end }}
+</div>

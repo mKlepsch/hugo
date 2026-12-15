@@ -1,0 +1,84 @@
+[
+  {
+    "icon": "code",
+    "name": "Backend services & APIs",
+    "summary": "I build services that coordinate jobs and connect to external applications through APIs. I use Python prototypes to test how those services process data.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "TypeScript",
+      "APIs",
+      "Git"
+    ]
+  },
+  {
+    "icon": "database",
+    "name": "Data integration & data spaces",
+    "summary": "I build ETL pipelines that bring together data from different sources. I also work on ways for organizations to share data while retaining control over its use.",
+    "tags": [
+      "ETL",
+      "Apache Kafka",
+      "PostgreSQL",
+      "MongoDB",
+      "Dataspace Protocol",
+      "Eclipse Dataspace Connector"
+    ]
+  },
+  {
+    "icon": "hard-drives",
+    "name": "Infrastructure & operations",
+    "summary": "I deploy applications on Kubernetes and maintain the systems they depend on, from networks and virtual machines to computing clusters for parallel analysis.",
+    "tags": [
+      "Kubernetes",
+      "Docker",
+      "Linux",
+      "AWS",
+      "HPC",
+      "Bash",
+      "Networking",
+      "Virtualization"
+    ]
+  },
+  {
+    "icon": "graph",
+    "name": "Data analysis & machine learning",
+    "summary": "I prepare data for statistical analysis, explore time series, and train regression and classification models. I build dashboards to help people interpret the results.",
+    "tags": [
+      "Python",
+      "R",
+      "SQL",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow"
+    ]
+  },
+  {
+    "icon": "dna",
+    "name": "Bioinformatics",
+    "summary": "I’ve analyzed DNA and RNA sequencing data, automated recurring analyses, and helped laboratory teams interpret genomic data.",
+    "tags": [
+      "Human genomics",
+      "Optical genome mapping",
+      "NGS",
+      "Microbiology",
+      "RNA biology",
+      "Perl"
+    ]
+  },
+  {
+    "icon": "users-three",
+    "name": "Technical coordination",
+    "summary": "I work with customers and engineering teams to agree on how interfaces should work and who will build each part. I estimate development effort and explain technical concepts in German and English.",
+    "tags": [
+      "Technical leadership",
+      "Resource planning",
+      "Scrum",
+      "Kanban",
+      "Documentation",
+      "Training"
+    ]
+  }
+]

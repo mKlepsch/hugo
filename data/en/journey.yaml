@@ -1,0 +1,53 @@
+- date: Apr 2025 – Present
+  role: Data Engineer
+  organization: Materna
+  location: Full-time · Dortmund, Germany · Hybrid
+  description:
+    - I build backend services for the public sector in Java and Spring Boot. These services coordinate processing jobs and run external applications on Kubernetes. I also write Python and TypeScript pipelines that combine data from different sources, transform it, and make it available to other systems.
+    - I work with partners to define how organizations exchange data, which interfaces they use, and who is responsible for each step. This work has included using the Dataspace Protocol and the Eclipse Dataspace Connector.
+    - I’ve taken the technical lead on a workstream, setting priorities and dividing tasks across the team. I also estimate development effort, help plan resources, and advise on software architecture.
+
+- date: Jul 2023 – Dec 2024
+  role: Genomic Data Scientist II, EMEA
+  organization: Bionano Genomics
+  location: Berlin · Remote
+  description:
+    - I worked with lab teams from software installation through to genomic data analysis using optical genome mapping. When an analysis stalled, I helped the team check the processing pipeline, network configuration, and available computing resources.
+    - I monitored cloud resources and supported product launches across EMEA. I taught customers how to administer their systems and resolve common issues through training sessions, webinars, and written guides. I worked with the product development team on recurring problems.
+
+- date: Nov 2022 – Feb 2023
+  role: Data Science Bootcamp
+  organization: SPICED Academy
+  location: Berlin
+  description:
+    - In weekly projects, I prepared data in Python, trained machine learning models, and built dashboards to present the results. I worked with PostgreSQL and MongoDB, collaborated through Git, and deployed applications using Docker and AWS.
+
+- date: Apr 2021 – Mar 2022
+  role: Bioinformatician
+  organization: Bundeswehr Institute of Microbiology
+  location: Munich
+  description:
+    - I developed applications that helped researchers analyze and visualize large biological datasets. I built and maintained a high-performance computing cluster to automate analyses and run them in parallel.
+    - I analyzed genomic data for outbreak investigations and prepared the results for scientific review.
+
+- date: Apr 2019 – Mar 2021
+  role: Bioinformatician
+  organization: Hessian State Criminal Police Office
+  location: Wiesbaden
+  description:
+    - At the Forensic Science and Technology Institute, I planned and set up the infrastructure for next-generation sequencing, including the IT systems used to manage and analyze the data.
+    - I wrote applications to automate routine tasks, visualized sequencing data, and independently prepared results for forensic reports.
+
+- date: Dec 2014 – Dec 2018
+  role: PhD research in Microbiology and Bioinformatics
+  organization: Julius Maximilian University of Würzburg
+  location: Würzburg
+  description:
+    - My doctoral research focused on how small noncoding RNAs interact with RNA-binding proteins. I used Python, R, and Perl to analyze sequencing and mass spectrometry data. I defended my dissertation in February 2020.
+
+- date: Oct 2009 – Oct 2014
+  role: MSc & BSc, Biology
+  organization: Julius Maximilian University of Würzburg
+  location: Würzburg
+  description:
+    - I studied microbiology, cell biology, and developmental biology as an undergraduate. During my master’s degree, I combined microbiology with bioinformatics. My thesis explored the relationship between a protein’s sequence and its three-dimensional structure.

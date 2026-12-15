@@ -1,0 +1,23 @@
+[
+  {
+    "icon": "image",
+    "link": "https://plypeach.klepschmatics.com",
+    "category": "GENERATIVE KI",
+    "name": "Plypeach Images",
+    "summary": "Diffusionsmodelle und GANs erzeugen Comicbilder im Stil von Plypeach."
+  },
+  {
+    "icon": "film-strip",
+    "link": "https://movie.klepschmatics.com",
+    "category": "MASCHINELLES LERNEN",
+    "name": "Filmempfehlungen",
+    "summary": "Das System nutzt Matrixfaktorisierung oder Kosinusähnlichkeit, um Filme passend zu deinem Geschmack vorzuschlagen."
+  },
+  {
+    "icon": "github-logo",
+    "link": "https://github.com/mKlepsch",
+    "category": "OPEN SOURCE",
+    "name": "Mehr auf GitHub",
+    "summary": "Hier findest du weitere Projekte, Experimente und den dazugehörigen Quellcode."
+  }
+]

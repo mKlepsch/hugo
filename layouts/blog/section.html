@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="wrap blog-index">
+  <div class="blog-heading">
+    <h1>{{ .Title }}<span>.</span></h1>
+    {{ with .OutputFormats.Get "RSS" }}
+      <a class="button" href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }} RSS</a>
+    {{ end }}
+  </div>
+  <p class="lead">{{ .Description }}</p>
+  {{ partial "post-list.html" .RegularPages.ByDate.Reverse }}
+</section>
+{{ end }}

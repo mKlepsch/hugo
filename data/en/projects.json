@@ -1,0 +1,23 @@
+[
+  {
+    "icon": "image",
+    "link": "https://plypeach.klepschmatics.com",
+    "category": "GENERATIVE AI",
+    "name": "Plypeach Images",
+    "summary": "Generating Plypeach-style comic images with diffusion models and GANs."
+  },
+  {
+    "icon": "film-strip",
+    "link": "https://movie.klepschmatics.com",
+    "category": "MACHINE LEARNING",
+    "name": "Movie recommender",
+    "summary": "Movie suggestions based on your preferences, using matrix factorization or cosine similarity."
+  },
+  {
+    "icon": "github-logo",
+    "link": "https://github.com/mKlepsch",
+    "category": "OPEN SOURCE",
+    "name": "More on GitHub",
+    "summary": "Explore more projects, experiments, and source code."
+  }
+]

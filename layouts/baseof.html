@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description | default (i18n "description") }}">
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ $blog := .Site.GetPage "/blog" }}
+  {{ with $blog.OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} · Blog" href="{{ .RelPermalink }}">
+  {{ end }}
+  <title>{{ if .IsHome }}{{ .Site.Title }} · {{ i18n "pageTitle" }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <script>
+    // Apply the saved preference before the stylesheet paints.
+    let preference;
+    try { preference = localStorage.getItem('theme'); } catch {}
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', preference ? preference === 'dark' : systemTheme.matches);
+    }
+    applyTheme();
+    systemTheme.addEventListener('change', applyTheme);
+  </script>
+  {{ $styles := slice (resources.Get "css/theme.css") (resources.Get "css/main.css") }}
+  {{ with $styles | resources.Concat "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with resources.Get "js/site.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ i18n "skip" }}</a>
+  {{ $home := "" }}
+  {{ if not .IsHome }}{{ $home = .Site.Home.RelPermalink }}{{ end }}
+  <header class="header wrap">
+    <a class="brand" href="{{ $home }}#top" aria-label="{{ i18n "home" }}">mk<span>.</span></a>
+    <nav aria-label="{{ i18n "navigation" }}">
+      <a href="{{ $home }}#about">{{ i18n "about" }}</a>
+      <a href="{{ $home }}#experience">{{ i18n "experience" }}</a>
+      <a href="{{ $home }}#projects">{{ i18n "projects" }}</a>
+      <a href="{{ $home }}#publications">{{ i18n "research" }}</a>
+      <a href="{{ $blog.RelPermalink }}"{{ if eq .Section "blog" }} aria-current="{{ if .IsSection }}page{{ else }}location{{ end }}"{{ end }}>Blog</a>
+    </nav>
+    <div class="tools">
+      {{ if .IsTranslated }}
+      <div class="languages" role="group" aria-label="{{ i18n "language" }}">
+        {{ range .AllTranslations }}
+          <a lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}"
+             aria-label="{{ .Language.LanguageName }}" {{ if eq .Language.Lang $.Language.Lang }}aria-current="page"{{ end }}>{{ upper .Language.Lang }}</a>
+        {{ end }}
+      </div>
+      {{ end }}
+      <a href="https://github.com/mKlepsch" aria-label="GitHub">{{ partial "icon.html" "github-logo" }}</a>
+      <button id="theme" hidden type="button">
+        {{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}
+        <span class="sr-only to-light">{{ i18n "lightMode" }}</span>
+        <span class="sr-only to-dark">{{ i18n "darkMode" }}</span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="wrap">
+    <span>© {{ now.Year }} Maximilian Klepsch</span>
+    <a href="https://github.com/mKlepsch">GitHub</a>
+    <a href="https://www.linkedin.com/in/maximilian-klepsch/">LinkedIn</a>
+    <a href="#top">{{ i18n "backToTop" }} ↑</a>
+  </footer>
+</body>
+</html>

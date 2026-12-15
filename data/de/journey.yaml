@@ -1,0 +1,53 @@
+- date: Apr. 2025 – heute
+  role: Data Engineer
+  organization: Materna
+  location: Vollzeit · Dortmund, Deutschland · Hybrid
+  description:
+    - Für den öffentlichen Sektor entwickle ich Backend-Dienste mit Java und Spring Boot. Sie steuern Verarbeitungsaufträge und binden externe Anwendungen in Kubernetes ein. Mit Python und TypeScript baue ich Datenpipelines, die Daten aus unterschiedlichen Quellen zusammenführen, umwandeln und für andere Systeme bereitstellen.
+    - Ein weiterer Schwerpunkt ist der Datenaustausch zwischen Organisationen. Ich stimme mit Partnern ab, welche Daten über welche Schnittstellen fließen und wer die einzelnen Verarbeitungsschritte verantwortet. Dabei habe ich auch mit dem Dataspace Protocol und dem Eclipse Dataspace Connector gearbeitet.
+    - Ich habe die technische Leitung eines Teilprojekts übernommen, Aufgaben priorisiert und im Team verteilt. Außerdem schätze ich den Entwicklungsaufwand ab, plane den Ressourceneinsatz mit und berate bei Architekturentscheidungen.
+
+- date: Juli 2023 – Dez. 2024
+  role: Genomic Data Scientist II, EMEA
+  organization: Bionano Genomics
+  location: Berlin · Remote
+  description:
+    - Ich begleitete Laborteams von der Softwareinstallation bis zur Auswertung von Genomdaten mit Optical Genome Mapping. Wenn Analysen ins Stocken gerieten, prüfte ich mit den Teams die Datenverarbeitung, die Netzwerkkonfiguration und die verfügbare Rechenleistung.
+    - Für die EMEA-Region überwachte ich Cloud-Ressourcen und begleitete Produkteinführungen. In Schulungen, Webinaren und technischen Anleitungen zeigte ich Kunden, wie sie ihre Systeme verwalten und typische Fehler selbst beheben können. Wiederkehrende Probleme besprach ich mit der Produktentwicklung.
+
+- date: Nov. 2022 – Feb. 2023
+  role: Data Science Bootcamp
+  organization: SPICED Academy
+  location: Berlin
+  description:
+    - In wöchentlichen Praxisprojekten bereitete ich Daten mit Python auf, trainierte Modelle für maschinelles Lernen und visualisierte Ergebnisse in Dashboards. Dabei arbeitete ich mit PostgreSQL und MongoDB, nutzte Git im Team und stellte Anwendungen mit Docker und AWS bereit.
+
+- date: Apr. 2021 – März 2022
+  role: Bioinformatiker
+  organization: Institut für Mikrobiologie der Bundeswehr
+  location: München
+  description:
+    - Ich entwickelte Anwendungen, mit denen Forschende große biologische Datensätze auswerten und visualisieren konnten. Für automatisierte, parallel laufende Analysen baute ich einen Hochleistungsrechencluster auf und betreute ihn im Betrieb.
+    - Für Ausbruchsuntersuchungen wertete ich Genomdaten aus und bereitete die Ergebnisse für die wissenschaftliche Beurteilung auf.
+
+- date: Apr. 2019 – März 2021
+  role: Bioinformatiker
+  organization: Hessisches Landeskriminalamt
+  location: Wiesbaden
+  description:
+    - Am Kriminaltechnischen Institut plante und realisierte ich die Infrastruktur für Next Generation Sequencing. Dazu gehörten auch die IT-Systeme für die Verwaltung und Auswertung der Daten.
+    - Ich schrieb Anwendungen für wiederkehrende Arbeitsschritte, visualisierte Sequenzdaten und bereitete die Ergebnisse eigenständig für forensische Gutachten auf.
+
+- date: Dez. 2014 – Dez. 2018
+  role: Promotion in Mikrobiologie und Bioinformatik
+  organization: Julius-Maximilians-Universität Würzburg
+  location: Würzburg
+  description:
+    - In meiner Doktorarbeit untersuchte ich das Zusammenspiel kleiner, nichtkodierender RNAs mit RNA-bindenden Proteinen. Dafür wertete ich Sequenzierungs- und Massenspektrometriedaten mit Python, R und Perl aus. Im Februar 2020 verteidigte ich meine Dissertation.
+
+- date: Okt. 2009 – Okt. 2014
+  role: Bachelor und Master in Biologie
+  organization: Julius-Maximilians-Universität Würzburg
+  location: Würzburg
+  description:
+    - Im Bachelorstudium beschäftigte ich mich mit Mikrobiologie sowie Zell- und Entwicklungsbiologie. Im Master vertiefte ich die Mikrobiologie und kombinierte sie mit Bioinformatik. In meiner Masterarbeit befasste ich mich mit dem Zusammenhang zwischen Proteinsequenz und räumlicher Struktur.
