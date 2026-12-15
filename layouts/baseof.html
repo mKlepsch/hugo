@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ .Description | default (i18n "description") }}">
+  {{ if .Site.Params.noindex }}
+    <meta name="robots" content="noindex">
+  {{ end }}
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   {{ range .AllTranslations }}
     <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}">
   {{ end }}
   {{ $blog := .Site.GetPage "/blog" }}
-  {{ with $blog.OutputFormats.Get "RSS" }}
-    <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} · Blog" href="{{ .RelPermalink }}">
+  {{ with $blog }}
+    {{ with .OutputFormats.Get "RSS" }}
+      <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} · Blog" href="{{ .RelPermalink }}">
+    {{ end }}
   {{ end }}
   <title>{{ if .IsHome }}{{ .Site.Title }} · {{ i18n "pageTitle" }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   <script>
@@ -43,7 +48,9 @@
       <a href="{{ $home }}#experience">{{ i18n "experience" }}</a>
       <a href="{{ $home }}#projects">{{ i18n "projects" }}</a>
       <a href="{{ $home }}#publications">{{ i18n "research" }}</a>
-      <a href="{{ $blog.RelPermalink }}"{{ if eq .Section "blog" }} aria-current="{{ if .IsSection }}page{{ else }}location{{ end }}"{{ end }}>Blog</a>
+      {{ with $blog }}
+        <a href="{{ .RelPermalink }}"{{ if eq $.Section "blog" }} aria-current="{{ if $.IsSection }}page{{ else }}location{{ end }}"{{ end }}>Blog</a>
+      {{ end }}
     </nav>
     <div class="tools">
       {{ if .IsTranslated }}

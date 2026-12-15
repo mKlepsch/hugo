@@ -16,6 +16,8 @@ Set `SITE_URL=https://www.klepschmatics.com/` in `.env` before building for that
 
 Run the same Compose command after pulling changes. Stop the container with `docker compose down`.
 
+The CV is accessible to anyone with the URL. Both languages include a `noindex` directive asking search engines to omit the pages from search results. To allow indexing, set `noindex = false` in `hugo.toml` and rebuild.
+
 ## Edit and preview
 
 Run `hugo server` for live reload with Hugo 0.147.9. Hugo alone builds the site. No npm install or external asset service is required.
@@ -30,6 +32,8 @@ Run `hugo server` for live reload with Hugo 0.147.9. Hugo alone builds the site.
 To run the production server outside Docker, build with `hugo --minify` and run `go run server.go` from the repository root with Go 1.22 or later. Stop the Compose container first if it already uses port 8080.
 
 ## Write a blog post
+
+The blog is currently paused. To restore the blog, navigation, previews and RSS feeds in both languages, remove `excludeFiles = ['blog/**']` from `hugo.toml` and rebuild. The Markdown files remain in the repository.
 
 Create `content/blog/my-post/index.en.md` or `content/blog/my-post/index.de.md`. Use both files in the same folder to enable the language switch on the article. Each file starts with metadata followed by Markdown:
 

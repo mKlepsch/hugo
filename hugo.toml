@@ -3,6 +3,15 @@ defaultContentLanguage = 'en'
 title = 'Maximilian Klepsch'
 disableKinds = ['taxonomy', 'term']
 
+[params]
+  noindex = true
+
+# Pause the blog in both languages, including articles and RSS feeds.
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+  excludeFiles = ['blog/**']
+
 [outputs]
   home = ['HTML']
   section = ['HTML', 'RSS']
