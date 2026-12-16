@@ -1,4 +1,4 @@
-FROM hugomods/hugo:0.147.9 AS site
+FROM docker.io/hugomods/hugo:0.147.9 AS site
 WORKDIR /src
 COPY hugo.toml ./
 COPY layouts layouts
@@ -10,7 +10,7 @@ COPY content content
 ARG SITE_URL=http://localhost:8080/
 RUN hugo --gc --minify --baseURL "$SITE_URL"
 
-FROM golang:1-alpine AS server
+FROM docker.io/library/golang:1-alpine AS server
 WORKDIR /src
 COPY server.go .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /server server.go
