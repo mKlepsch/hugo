@@ -24,7 +24,10 @@ jobs:
           scratch=$(mktemp -d)
           image="localhost/hugo-ci:$GITHUB_RUN_ID"
           keep_image=false
+          container="hugo-ci-$GITHUB_RUN_ID"
+          podman_ci() { podman --cgroup-manager=cgroupfs --events-backend=file "$@"; }
           cleanup() {
+            podman_ci rm --force --ignore "$container" >/dev/null 2>&1 || true
             rm -rf -- "$scratch"
             if [[ "$keep_image" != true ]]; then
               buildah rmi "$image" >/dev/null 2>&1 || true
@@ -58,9 +61,27 @@ jobs:
             --file "$scratch/src/Dockerfile" --framework dockerfile --skip-download --compact --quiet --soft-fail
 
           printf 'Building Hugo image with Rootless Buildah.\n'
-          buildah bud --quiet --format oci --build-arg "SITE_URL=$SITE_URL" \
+          buildah bud --quiet --format docker --build-arg "SITE_URL=$SITE_URL" \
             --tag "$image" "$scratch/src"
-          buildah push --quiet "$image" "oci:$scratch/hugo:scan"
+          printf 'Starting Hugo in a rootless container to check the homepage.\n'
+          podman_ci run --detach --pull=never --network=none --cgroups=disabled \
+            --health-interval=disable --name "$container" "$image" >/dev/null
+          healthy=false
+          for attempt in {1..20}; do
+            if podman_ci healthcheck run "$container" >/dev/null 2>&1; then
+              healthy=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$healthy" != true ]]; then
+            podman_ci logs "$container"
+            podman_ci healthcheck run "$container"
+            exit 1
+          fi
+          printf 'Hugo startup and image healthcheck passed.\n'
+
+          buildah push --quiet --format oci "$image" "oci:$scratch/hugo:scan"
 
           printf 'Running Trivy on the local image.\n'
           scan_result=0
@@ -100,6 +121,6 @@ jobs:
             --authfile "$scratch/auth.json" --username max --password-stdin "$REGISTRY"
           unset REGISTRY_TOKEN
           printf 'Publishing %s to Forgejo Registry.\n' "$destination"
-          buildah push --quiet --authfile "$scratch/auth.json" --digestfile "$scratch/digest" \
+          buildah push --quiet --format v2s2 --authfile "$scratch/auth.json" --digestfile "$scratch/digest" \
             "$image" "docker://$destination"
           printf 'Image: %s\nDigest: %s\n' "$destination" "$(cat "$scratch/digest")"
