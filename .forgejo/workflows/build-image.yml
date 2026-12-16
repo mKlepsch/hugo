@@ -34,12 +34,14 @@ jobs:
           git -C "$scratch/src" checkout --quiet --detach "$GITHUB_SHA"
 
           image="$REGISTRY/max/hugo:$GITHUB_SHA"
+          printf 'Building Hugo image %s\n' "$image"
           env -u REGISTRY_TOKEN -u FORGEJO_TOKEN -u GITHUB_TOKEN \
-            buildah bud --format oci --build-arg "SITE_URL=$SITE_URL" \
+            buildah bud --quiet --format oci --build-arg "SITE_URL=$SITE_URL" \
               --tag "$image" "$scratch/src"
           printf '%s\n' "$REGISTRY_TOKEN" | buildah login \
             --authfile "$scratch/auth.json" --username max --password-stdin "$REGISTRY"
           unset REGISTRY_TOKEN
-          buildah push --authfile "$scratch/auth.json" --digestfile "$scratch/digest" \
+          printf 'Publishing %s to Forgejo Registry\n' "$image"
+          buildah push --quiet --authfile "$scratch/auth.json" --digestfile "$scratch/digest" \
             "$image" "docker://$image"
           printf 'Image: %s\nDigest: %s\n' "$image" "$(cat "$scratch/digest")"
