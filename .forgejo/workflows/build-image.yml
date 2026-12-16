@@ -1,47 +1,105 @@
-name: Build Hugo image
+name: Build and scan Hugo image
 
 on:
   push:
     branches:
       - main
+    tags:
+      - '**'
   workflow_dispatch:
 
 jobs:
-  publish:
+  build:
     runs-on: hugo-buildah
     env:
       SITE_URL: https://www.klepschmatics.com/
       REGISTRY: forgejo.local.klepschmatics.com
-      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
     steps:
-      - name: Build and publish the Hugo image
+      - name: Build and scan the Hugo image
         shell: bash
         run: |
           set -euo pipefail
           test "$(id -u)" -ne 0
           test ! -r /var/run/docker.sock
           scratch=$(mktemp -d)
-          trap 'rm -rf -- "$scratch"' EXIT
+          image="localhost/hugo-ci:$GITHUB_RUN_ID"
+          keep_image=false
+          cleanup() {
+            rm -rf -- "$scratch"
+            if [[ "$keep_image" != true ]]; then
+              buildah rmi "$image" >/dev/null 2>&1 || true
+            fi
+          }
+          trap cleanup EXIT
 
+          release=false
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/tags/* ]]; then
+            tag=${GITHUB_REF#refs/tags/}
+            if [[ ! "$tag" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]]; then
+              printf 'Git tag %s cannot be used as a container image tag.\n' "$tag" >&2
+              exit 1
+            fi
+            release=true
+          fi
+
+          git init --quiet --object-format=sha256 "$scratch/src"
           checkout_auth=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 -w0)
           GIT_CONFIG_COUNT=1 \
             GIT_CONFIG_KEY_0=http.extraHeader \
             GIT_CONFIG_VALUE_0="Authorization: Basic $checkout_auth" \
             GIT_TERMINAL_PROMPT=0 \
-            git clone --quiet --single-branch --branch main --no-checkout \
-              "https://$REGISTRY/max/hugo.git" "$scratch/src"
-          unset checkout_auth
-          git -C "$scratch/src" checkout --quiet --detach "$GITHUB_SHA"
+            git -C "$scratch/src" fetch --quiet --no-tags --depth=1 \
+              "https://$REGISTRY/max/hugo.git" "$GITHUB_REF"
+          unset checkout_auth FORGEJO_TOKEN GITHUB_TOKEN
+          git -C "$scratch/src" checkout --quiet --detach "$GITHUB_SHA^{commit}"
 
-          image="$REGISTRY/max/hugo:$GITHUB_SHA"
-          printf 'Building Hugo image %s\n' "$image"
-          env -u REGISTRY_TOKEN -u FORGEJO_TOKEN -u GITHUB_TOKEN \
-            buildah bud --quiet --format oci --build-arg "SITE_URL=$SITE_URL" \
-              --tag "$image" "$scratch/src"
+          printf 'Running Checkov on the Dockerfile (report only).\n'
+          /opt/forgejo-hugo-tools/checkov-3.4.15/bin/checkov \
+            --file "$scratch/src/Dockerfile" --framework dockerfile --skip-download --compact --quiet --soft-fail
+
+          printf 'Building Hugo image with Rootless Buildah.\n'
+          buildah bud --quiet --format oci --build-arg "SITE_URL=$SITE_URL" \
+            --tag "$image" "$scratch/src"
+          buildah push --quiet "$image" "oci-archive:$scratch/hugo.tar"
+
+          printf 'Running Trivy on the local image.\n'
+          scan_result=0
+          trivy --quiet image --input "$scratch/hugo.tar" --timeout 5m \
+            --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || scan_result=1
+          trivy --quiet image --input "$scratch/hugo.tar" --timeout 5m \
+            --scanners secret --exit-code 1 || scan_result=1
+          if [[ "$scan_result" != 0 ]]; then
+            printf '%s\n' 'Trivy reported a blocking finding or a scanner error.' >&2
+            exit 1
+          fi
+
+          if [[ "$release" == true ]]; then
+            keep_image=true
+          else
+            printf '%s\n' 'Scan complete. Images are published only by Git tag pushes.'
+          fi
+
+      - name: Publish the Git-tagged image
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="localhost/hugo-ci:$GITHUB_RUN_ID"
+          tag=${GITHUB_REF#refs/tags/}
+          destination="$REGISTRY/max/hugo:$tag"
+          scratch=$(mktemp -d)
+          cleanup() {
+            rm -rf -- "$scratch"
+            buildah rmi "$image" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
           printf '%s\n' "$REGISTRY_TOKEN" | buildah login \
             --authfile "$scratch/auth.json" --username max --password-stdin "$REGISTRY"
           unset REGISTRY_TOKEN
-          printf 'Publishing %s to Forgejo Registry\n' "$image"
+          printf 'Publishing %s to Forgejo Registry.\n' "$destination"
           buildah push --quiet --authfile "$scratch/auth.json" --digestfile "$scratch/digest" \
-            "$image" "docker://$image"
-          printf 'Image: %s\nDigest: %s\n' "$image" "$(cat "$scratch/digest")"
+            "$image" "docker://$destination"
+          printf 'Image: %s\nDigest: %s\n' "$destination" "$(cat "$scratch/digest")"
