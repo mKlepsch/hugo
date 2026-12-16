@@ -60,13 +60,13 @@ jobs:
           printf 'Building Hugo image with Rootless Buildah.\n'
           buildah bud --quiet --format oci --build-arg "SITE_URL=$SITE_URL" \
             --tag "$image" "$scratch/src"
-          buildah push --quiet "$image" "oci-archive:$scratch/hugo.tar"
+          buildah push --quiet "$image" "oci:$scratch/hugo:scan"
 
           printf 'Running Trivy on the local image.\n'
           scan_result=0
-          trivy --quiet image --input "$scratch/hugo.tar" --timeout 5m \
+          trivy --quiet image --input "$scratch/hugo" --timeout 5m \
             --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || scan_result=1
-          trivy --quiet image --input "$scratch/hugo.tar" --timeout 5m \
+          trivy --quiet image --input "$scratch/hugo" --timeout 5m \
             --scanners secret --exit-code 1 || scan_result=1
           if [[ "$scan_result" != 0 ]]; then
             printf '%s\n' 'Trivy reported a blocking finding or a scanner error.' >&2
